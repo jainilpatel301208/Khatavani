@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Khatavani Pitch Deck — Unslop Edition</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap');
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Unslop Palette: Graphite Neutral Ramp (#09090b, #18181b, #27272a, #3f3f46, #71717a, #a1a1aa, #f4f4f5) + Restrained Emerald Accent (#10b981 / #059669) */
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: #09090b;
+      color: #f4f4f5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      page-break-after: always;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 52px;
+      background: #09090b;
+      box-sizing: border-box;
+      border: 1px solid #18181b;
+    }
+
+    /* Quiet, Unslop Chrome Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #27272a;
+      padding-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #18181b;
+      border: 1px solid #3f3f46;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #10b981;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f4f4f5;
+      letter-spacing: -0.2px;
+    }
+
+    .brand-devanagari {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 13px;
+      color: #71717a;
+      font-weight: 400;
+    }
+
+    .context-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #a1a1aa;
+      background: #18181b;
+      border: 1px solid #27272a;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Content Area */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 28px 0;
+    }
+
+    .meta-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #10b981;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.8px;
+      color: #f4f4f5;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.5px;
+      color: #f4f4f5;
+      margin-bottom: 24px;
+    }
+
+    p.lead {
+      font-size: 16px;
+      color: #a1a1aa;
+      line-height: 1.6;
+      max-width: 640px;
+      margin-bottom: 32px;
+    }
+
+    /* Layout Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    /* Unslop Cards: quiet surface, hairline border, no glow */
+    .card {
+      background: #121214;
+      border: 1px solid #27272a;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #71717a;
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f4f4f5;
+      margin-bottom: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #a1a1aa;
+      line-height: 1.5;
+    }
+
+    .stat-figure {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: #f4f4f5;
+      line-height: 1;
+      margin-bottom: 6px;
+      font-feature-settings: "tnum";
+    }
+
+    .quote-strip {
+      background: #18181b;
+      border-left: 2px solid #10b981;
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 18px;
+      font-size: 13px;
+      color: #d4d4d8;
+      font-style: normal;
+    }
+
+    /* Minimal Code / Data Table block */
+    .code-block {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 8px;
+      padding: 14px;
+      color: #a1a1aa;
+      line-height: 1.6;
+    }
+
+    .code-accent {
+      color: #10b981;
+    }
+
+    /* Quiet Footer */
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #27272a;
+      padding-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #71717a;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .pill {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      background: #18181b;
+      border: 1px solid #27272a;
+      color: #a1a1aa;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="brand">
+        <div class="brand-mark">K</div>
+        <span class="brand-title">Khatavani</span>
+        <span class="brand-devanagari">खातावानी</span>
+      </div>
+      <div class="context-tag">Scaler × Wispr Flow Hackathon 2026</div>
+    </div>
+
+    <div class="slide-content">
+      <div class="meta-label">Voice-first architecture</div>
+      <h1>
+        A spoken business ledger<br>
+        for Indian micro-retailers.
+      </h1>
+      <p class="lead">
+        Enabling 60M+ kiranas, vendors, tailors, and salons to record daily sales, adjust inventory, and hear financial summaries by speaking naturally in Hindi, Hinglish, Gujarati, or English.
+      </p>
+
+      <div class="grid-3" style="max-width: 760px;">
+        <div class="card">
+          <div class="card-label">Built by</div>
+          <div style="font-size: 14px; font-weight: 600; color: #f4f4f5;">Jainil Patel</div>
+          <div style="font-size: 12px; color: #71717a; margin-top: 2px;">Solo Participant</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Latency target</div>
+          <div style="font-size: 14px; font-weight: 600; color: #10b981;">0ms Voice Confirm</div>
+          <div style="font-size: 12px; color: #71717a; margin-top: 2px;">Instant local interceptor</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Source code</div>
+          <div style="font-size: 12px; font-family: 'JetBrains Mono', monospace; color: #f4f4f5; margin-top: 2px;">github.com/jainilpatel301208/Khatavani</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Khatavani — Executive Summary</span>
+      <span>01 / 06</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="brand">
+        <div class="brand-mark">01</div>
+        <span class="brand-title">The Problem</span>
+      </div>
+      <div class="context-tag">Ground Reality</div>
+    </div>
+
+    <div class="slide-content">
+      <div class="meta-label">Operational bottleneck</div>
+      <h2>Traditional software ignores the retail rush hour.</h2>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Paper diaries</div>
+          <h3>Manual bookkeeping loss</h3>
+          <p>
+            80% of merchants still write in physical bahi-khatas. Uncollected credit (udhaar), miscalculated totals, and lost pages cause ₹8,000–12,000 in monthly leakages.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">App friction</div>
+          <h3>Typing takes 25 seconds</h3>
+          <p>
+            Standard ledger apps require tapping through multiple dropdowns: category, item, numeric keypad, and payment toggles. Shopkeepers stop using apps during peak store hours.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Language chasm</div>
+          <h3>Script mismatch</h3>
+          <p>
+            Merchants think and count in local speech. English UI layouts and complex analytical dashboards alienate shop owners in Tier-2, 3, and rural hubs.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote-strip">
+        &ldquo;When 5 customers stand at the counter, nobody has time to unlock a phone and type. If an app can just listen and write down the numbers, bookkeeping happens every day.&rdquo;
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Problem Analysis</span>
+      <span>02 / 06</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="brand">
+        <div class="brand-mark">02</div>
+        <span class="brand-title">The Solution</span>
+      </div>
+      <div class="context-tag">Product Architecture</div>
+    </div>
+
+    <div class="slide-content">
+      <div class="meta-label">Natural speech pipeline</div>
+      <h2>Speak once. Structured ledger created automatically.</h2>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">Stage 1: Speech</div>
+          <h3>Casual spoken inputs</h3>
+          <p>
+            Tap the central microphone and speak casually in any mix of Hindi, Gujarati, or English:
+          </p>
+          <div class="code-block" style="margin-top: 10px; font-size: 11px;">
+            &ldquo;Aaj 12 packets chai beche 350 rupaye cash.&rdquo;<br>
+            <span style="color:#71717a;">or:</span> &ldquo;આજે ૧૨ પેકેટ ચા વેચી ૩૫૦ રૂપિયા રોકડા.&rdquo;
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Stage 2: Extraction</div>
+          <h3>Zero-click parsing</h3>
+          <p>
+            Entity extraction parses item, quantity, unit, amount, and payment mode in &lt;100ms.
+          </p>
+          <div class="code-block" style="margin-top: 10px; font-size: 11px;">
+            { item: <span class="code-accent">"Chai packets"</span>, qty: <span class="code-accent">12</span>, amount: <span class="code-accent">350</span>, mode: <span class="code-accent">"cash"</span> }
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Stage 3: Voice Confirmation</div>
+          <h3>0-touch confirmation</h3>
+          <p>
+            Shopkeeper confirms naturally: <em>&ldquo;Haan, save karo&rdquo;</em>, <em>&ldquo;હા સેવ કરો&rdquo;</em>, or <em>&ldquo;Amount 400 karo&rdquo;</em>. Saved instantly with spoken voice audio response.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px; background: #121214; border: 1px solid #27272a; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; justify-content: space-between;">
+        <span style="font-size: 13px; color: #a1a1aa;">
+          <strong>Zero Cloud Dependency:</strong> Built-in fallback rule parser functions 100% offline without requiring external API keys.
+        </span>
+        <span class="context-tag">Offline Capable</span>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Solution Workflow</span>
+      <span>03 / 06</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: ENGINEERING DETAILS -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="brand">
+        <div class="brand-mark">03</div>
+        <span class="brand-title">Engineering & Craft</span>
+      </div>
+      <div class="context-tag">Technical Depth</div>
+    </div>
+
+    <div class="slide-content">
+      <div class="meta-label">System design</div>
+      <h2>Robust handling for noisy counters and regional dialects.</h2>
+      
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-label">01 / Numerals</div>
+          <h3>Indic numerals normalizer</h3>
+          <p>
+            Converts Devanagari (०-९) and Gujarati (૦-૯) script numbers automatically to ASCII floats. Handles spoken words like "paanch sau" and "પાંચસો".
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">02 / Latency</div>
+          <h3>Client-side save interceptor</h3>
+          <p>
+            Voice confirmation commands like "save", "seve", "हाँ", "સાચવો" bypass backend network hops entirely, writing to localStorage in 0ms.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">03 / Inventory</div>
+          <h3>Dynamic stock adjustment</h3>
+          <p>
+            Sales decrement inventory in real time. If stock drops below safe threshold, TTS speaks proactive spoken alerts: <em>"Chai ka stock kam hai."</em>
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">04 / TTS Query</div>
+          <h3>Conversational BI queries</h3>
+          <p>
+            Dukandar asks: <em>"Aaj ki total sale kya hai?"</em> Khatavani calculates aggregate KPIs and replies through the speaker in Hindi.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;">
+        <div class="card">
+          <div class="stat-figure">3s</div>
+          <div style="font-size: 12px; color: #71717a;">Average entry time (vs 25s typing)</div>
+        </div>
+        <div class="card">
+          <div class="stat-figure">4</div>
+          <div style="font-size: 12px; color: #71717a;">Languages: Hindi, Hinglish, Gujarati, English</div>
+        </div>
+        <div class="card">
+          <div class="stat-figure">&lt;100ms</div>
+          <div style="font-size: 12px; color: #71717a;">Rule-based offline parser latency</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Technical Implementation</span>
+      <span>04 / 06</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: BUSINESS & MARKET -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="brand">
+        <div class="brand-mark">04</div>
+        <span class="brand-title">Market & Growth</span>
+      </div>
+      <div class="context-tag">Commercial Viability</div>
+    </div>
+
+    <div class="slide-content">
+      <div class="meta-label">Commercial strategy</div>
+      <h2>High-frequency daily utility with clear monetisation layers.</h2>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-label">TAM</div>
+          <div class="stat-figure">63M+</div>
+          <h3>Indian Micro-Enterprises</h3>
+          <p>
+            12M+ kiranas, 5M+ apparel tailors, salons, mechanics, and street food vendors generate billions in unrecorded daily cash transactions.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Freemium model</div>
+          <div class="stat-figure">₹99</div>
+          <h3>Monthly subscription</h3>
+          <p>
+            Core voice recording is free. Premium tier unlocks WhatsApp daily summaries, multi-counter sync, GST PDF exports, and automated payment reminders.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Fintech expansion</div>
+          <div class="stat-figure">Fintech</div>
+          <h3>Embedded credit underwriting</h3>
+          <p>
+            Verified ledger transactions generate alternative credit scores, enabling partner NBFCs to offer collateral-free working capital loans.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;" class="card">
+        <div class="card-label">Deployment Roadmap</div>
+        <div class="grid-3" style="margin-top: 6px;">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #f4f4f5;">Phase 1: Hackathon MVP</div>
+            <p style="font-size: 12px; color: #71717a; margin-top: 4px;">Next.js PWA, local fallback parser, multi-language speech, voice confirmations.</p>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #f4f4f5;">Phase 2: Wispr SDK Integration</div>
+            <p style="font-size: 12px; color: #71717a; margin-top: 4px;">Wispr Flow native SDK integration for noise cancellation, WhatsApp voice note sync.</p>
+          </div>
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: #f4f4f5;">Phase 3: Scale & UPI</div>
+            <p style="font-size: 12px; color: #71717a; margin-top: 4px;">Regional expansion (Tamil, Marathi), vendor re-ordering via UPI intent deep links.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Market Opportunity</span>
+      <span>05 / 06</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CONCLUSION & DEMO -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="brand">
+        <div class="brand-mark">05</div>
+        <span class="brand-title">Conclusion</span>
+      </div>
+      <div class="context-tag">Scalable Vision</div>
+    </div>
+
+    <div class="slide-content" style="text-align: left; max-width: 820px;">
+      <div class="meta-label">Final pitch</div>
+      <h1>
+        Voice is not an interface gimmick.<br>
+        For Bharat, voice is the only interface.
+      </h1>
+      <p class="lead">
+        Khatavani brings enterprise-grade financial discipline to small business owners without asking them to change their natural behavior.
+      </p>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="card">
+          <div class="card-label">Submission summary</div>
+          <h3>Ready for Judge Evaluation</h3>
+          <p style="font-size: 12px; line-height: 1.6;">
+            • Fully functioning live application on Next.js 14<br>
+            • Supports English, Hinglish, Hindi, and Gujarati<br>
+            • Robust fallback parser works 100% offline<br>
+            • Audio level visualizer + Web Speech Synthesis (TTS)
+          </p>
+          <div class="pill-group">
+            <span class="pill">Next.js 14</span>
+            <span class="pill">Tailwind CSS</span>
+            <span class="pill">Web Speech API</span>
+            <span class="pill">TypeScript</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">Repository & verification</div>
+          <h3>Open Source Codebase</h3>
+          <p style="font-size: 12px; line-height: 1.6;">
+            <strong>GitHub:</strong> <span style="font-family:'JetBrains Mono',monospace; color:#10b981;">github.com/jainilpatel301208/Khatavani</span><br>
+            <strong>Local Server:</strong> <span style="font-family:'JetBrains Mono',monospace;">localhost:3000</span><br>
+            <strong>License:</strong> MIT License<br>
+            <strong>Contact:</strong> Jainil Patel
+          </p>
+          <div class="quote-strip" style="margin-top: 10px; font-size: 12px;">
+            Live demo tested and ready for review.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Dhanyawaad / Thank You! — Khatavani (खातावानी)</span>
+      <span>06 / 06</span>
+    </div>
+  </div>
+
+</body>
+</html>

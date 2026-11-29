@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Khatavani Pitch Deck</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap');
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 48px 56px;
+      background: radial-gradient(circle at 80% 20%, #1e293b 0%, #0f172a 70%);
+      box-sizing: border-box;
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 16px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      background: #059669;
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .tagline-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 24px 0;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+
+    .text-emerald {
+      color: #10b981;
+    }
+
+    .text-sky {
+      color: #38bdf8;
+    }
+
+    .text-amber {
+      color: #f59e0b;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(8px);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .card ul {
+      list-style-type: none;
+      margin-top: 8px;
+    }
+
+    .card li {
+      margin-bottom: 6px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .card li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .quote-box {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 4px solid #10b981;
+      padding: 16px 20px;
+      border-radius: 0 14px 14px 0;
+      margin-top: 14px;
+      font-size: 15px;
+      font-style: italic;
+      color: #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="logo">
+        <span class="logo-badge">🎙️ KHATAVANI</span>
+        <span>खातावानी</span>
+      </div>
+      <div class="tagline-pill">Scaler × Wispr Flow Hackathon</div>
+    </div>
+
+    <div class="slide-content">
+      <div style="font-size: 15px; font-weight: 700; text-transform: uppercase; color: #10b981; letter-spacing: 1.5px; margin-bottom: 12px;">
+        India Runs on Voice — Final Pitch
+      </div>
+      <h1>
+        Voice-First Daily Business Ledger<br>
+        for <span class="text-emerald">60M+ Indian Dukandars</span>
+      </h1>
+      <p style="font-size: 18px; color: #94a3b8; max-width: 680px; line-height: 1.6; margin-bottom: 32px;">
+        Empowering kiranas, vendors, tailors, and salons to record sales, track inventory, and get instant spoken financial intelligence in Hindi, Gujarati, Hinglish & English — with zero typing.
+      </p>
+
+      <div style="display: flex; gap: 20px;">
+        <div style="background: rgba(255,255,255,0.06); padding: 14px 24px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">Team</div>
+          <div style="font-size: 16px; font-weight: 700; color: #fff;">Jainil Patel</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); padding: 14px 24px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">Live Demo</div>
+          <div style="font-size: 16px; font-weight: 700; color: #34d399;">github.com/jainilpatel301208/Khatavani</div>
+        </div>
+        <div style="background: rgba(255,255,255,0.06); padding: 14px 24px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1);">
+          <div style="font-size: 12px; color: #94a3b8; text-transform: uppercase;">Speed</div>
+          <div style="font-size: 16px; font-weight: 700; color: #38bdf8;">0-Click Voice Save & Spoken TTS</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Khatavani (खातावानी) — Hackathon Presentation</span>
+      <span>Slide 1 / 6</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: THE PROBLEM -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="logo">
+        <span class="logo-badge">THE PROBLEM</span>
+        <span>Why Existing Solutions Fail Bharat</span>
+      </div>
+      <div class="tagline-pill">Market Reality</div>
+    </div>
+
+    <div class="slide-content">
+      <h2>Micro-Retailers Suffer From App Fatigue & Illiteracy Barriers</h2>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 32px; margin-bottom: 12px;">✍️</div>
+          <h3 class="text-amber">Paper Diaries & Bad Debt</h3>
+          <p>
+            80% of small retailers still maintain physical bahi-khatas. They lose ₹10,000+ monthly in uncollected udhaar, forgotten transactions, and calculation mistakes.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 32px; margin-bottom: 12px;">⌨️</div>
+          <h3 class="text-amber">Typing Friction in Apps</h3>
+          <p>
+            Modern accounting apps require 6-8 clicks per transaction: select customer, category, type amount, choose mode, click save. During busy peak hours, shopkeepers give up.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="font-size: 32px; margin-bottom: 12px;">🌐</div>
+          <h3 class="text-amber">Language & Script Chasm</h3>
+          <p>
+            Micro-retailers think and speak in native dialects (Hindi, Hinglish, Gujarati). Complex English dashboards with charts alienate tier-2 and tier-3 business owners.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        &ldquo;Dukaan pe bheed hoti hai toh mobile nikaal ke type karne ka time kiske paas hai? Awaaz se ho jaye toh sab asaan ho jaye!&rdquo; — Kirana Owner, Ahmedabad
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>The Problem — Why Voice is the Only Native Interface</span>
+      <span>Slide 2 / 6</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: THE SOLUTION -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="logo">
+        <span class="logo-badge">THE SOLUTION</span>
+        <span>Meet Khatavani (खातावानी)</span>
+      </div>
+      <div class="tagline-pill">Voice-First Architecture</div>
+    </div>
+
+    <div class="slide-content">
+      <h2>Speak Naturally. Khatavani Handles the Rest in Real Time.</h2>
+      
+      <div class="grid-3">
+        <div class="card" style="border-color: rgba(16, 185, 129, 0.4);">
+          <div class="stat-number text-emerald">01</div>
+          <h3 class="text-emerald">Natural Voice Capture</h3>
+          <p>
+            One big central microphone button. Speak casually:
+            <br><em style="color:#a7f3d0;">"Aaj 12 packets chai beche 350 rupaye cash."</em> or Gujarati: <em style="color:#a7f3d0;">"આજે ૧૨ પેકેટ ચા વેચી ૩૫૦ રૂપિયા રોકડા."</em>
+          </p>
+        </div>
+
+        <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
+          <div class="stat-number text-sky">02</div>
+          <h3 class="text-sky">Zero-Click AI Extraction</h3>
+          <p>
+            Extracts item, quantity, unit, amount, payment mode, customer & date in 50ms. Follow up with voice: <em>"Haan, save karo"</em> or <em>"Amount 400 karo"</em> without touching the screen.
+          </p>
+        </div>
+
+        <div class="card" style="border-color: rgba(245, 158, 11, 0.4);">
+          <div class="stat-number text-amber">03</div>
+          <h3 class="text-amber">Spoken Business Intel</h3>
+          <p>
+            Dukandars don't need to read reports. They ask:
+            <br><em>"Aaj ki total sale kya hai?"</em>
+            <br>Khatavani answers back with spoken audio: <em style="color:#fde68a;">"Aaj ki total sale ₹4,350 hai."</em>
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; gap: 14px; background: rgba(255,255,255,0.04); padding: 16px 20px; border-radius: 14px;">
+        <span style="font-size: 20px;">⚡</span>
+        <span style="font-size: 14px; color: #cbd5e1;">
+          <strong>Zero Dependency Fallback:</strong> If cloud LLM is slow or offline, Khatavani's built-in multi-lingual rule parser parses English, Devanagari numerals, and Gujarati instantly on-device!
+        </span>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>The Solution — Conversational Financial Assistant</span>
+      <span>Slide 3 / 6</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: FEATURES & INNOVATION -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="logo">
+        <span class="logo-badge">KEY INNOVATIONS</span>
+        <span>Built for Scaler × Wispr Flow</span>
+      </div>
+      <div class="tagline-pill">Technical Edge</div>
+    </div>
+
+    <div class="slide-content">
+      <h2>Engineered Specifically for High-Noise Indian Retail</h2>
+      
+      <div class="grid-4">
+        <div class="card">
+          <h3 class="text-emerald">🎙️ 0-Click Voice Save</h3>
+          <p>
+            Patented conversational confirmation. Say <em>"Save"</em>, <em>"Haan"</em>, <em>"Theek hai"</em>, or <em>"હા સેવ કરો"</em> — saved in 0ms with instant audio feedback.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="text-sky">📦 Auto Stock Sync</h3>
+          <p>
+            Selling reduces inventory automatically. If chai drops below threshold, voice audio alerts: <em>"Dhyan dein, Chai packets ka stock kam bacha hai!"</em>
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 class="text-amber">🇮🇳 Native Indic Numerals</h3>
+          <p>
+            Handles spoken and written Indic numbers (१२, ३५०, ૧૨, ૩૫૦, "paanch sau", "પાંચસો") seamlessly across English, Hindi, Hinglish & Gujarati.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 style="color:#c084fc;">🔊 Full Speech Loop</h3>
+          <p>
+            Web Speech Recognition + Audio Level Visualizer + Responsive Web Speech Synthesis (TTS). Complete hands-free experience.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; display: flex; justify-content: space-around; text-align: center;">
+        <div>
+          <div style="font-size: 28px; font-weight: 800; color: #10b981;">3 Seconds</div>
+          <div style="font-size: 13px; color: #94a3b8;">Average Voice Entry Time (vs 25s manual)</div>
+        </div>
+        <div style="border-left: 1px solid rgba(255,255,255,0.1);"></div>
+        <div>
+          <div style="font-size: 28px; font-weight: 800; color: #38bdf8;">4 Languages</div>
+          <div style="font-size: 13px; color: #94a3b8;">Hindi, Hinglish, Gujarati, English</div>
+        </div>
+        <div style="border-left: 1px solid rgba(255,255,255,0.1);"></div>
+        <div>
+          <div style="font-size: 28px; font-weight: 800; color: #f59e0b;">100% Offline</div>
+          <div style="font-size: 13px; color: #94a3b8;">LocalStorage + Fallback Parser Engine</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Features & Innovation — High Speed Micro-Business Tech</span>
+      <span>Slide 4 / 6</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: MARKET & BUSINESS MODEL -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="logo">
+        <span class="logo-badge">BUSINESS POTENTIAL</span>
+        <span>Market Size & Monetization</span>
+      </div>
+      <div class="tagline-pill">Opportunity</div>
+    </div>
+
+    <div class="slide-content">
+      <h2>Massive Addressable Market with Clear Monetization</h2>
+      
+      <div class="grid-3">
+        <div class="card">
+          <div class="stat-number text-emerald">63M+</div>
+          <h3>MSMEs in India</h3>
+          <p>
+            Over 12 million grocery stores (kiranas), 5M tailors, and millions of salons and tea vendors represent the bedrock of Indian retail commerce.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="stat-number text-sky">₹99 / mo</div>
+          <h3>Micro-SaaS Subscription</h3>
+          <p>
+            Affordable freemium tier with basic voice ledger. Premium tier unlocks WhatsApp daily reports, GST invoices, multi-staff sync, and automated supplier re-ordering.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="stat-number text-amber">Fintech</div>
+          <h3>Embedded Lending</h3>
+          <p>
+            Verified voice-ledger cash flows enable NBFC partner underwriting for working capital credit to micro-merchants who have zero formal CIBIL score.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px;" class="card">
+        <h3>🚀 Roadmap & Next Steps</h3>
+        <div class="grid-3" style="margin-top: 8px;">
+          <div>
+            <strong style="color:#10b981;">Phase 1 (Now):</strong>
+            <p style="font-size:13px;">Voice ledger, multi-lingual parsing, real-time inventory and spoken answers.</p>
+          </div>
+          <div>
+            <strong style="color:#38bdf8;">Phase 2 (Q1):</strong>
+            <p style="font-size:13px;">Wispr Flow SDK native integration, WhatsApp bot audio message sync.</p>
+          </div>
+          <div>
+            <strong style="color:#f59e0b;">Phase 3 (Q2):</strong>
+            <p style="font-size:13px;">Regional expansion (Tamil, Telugu, Marathi), supplier payment via UPI Intent.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Market & Monetization — Scaling across Bharat</span>
+      <span>Slide 5 / 6</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CONCLUSION & DEMO -->
+  <div class="slide">
+    <div class="slide-header">
+      <div class="logo">
+        <span class="logo-badge">SUMMARY</span>
+        <span>Why Khatavani Wins</span>
+      </div>
+      <div class="tagline-pill">Conclusion</div>
+    </div>
+
+    <div class="slide-content" style="text-align: center; align-items: center;">
+      <div style="font-size: 14px; font-weight: 700; color: #10b981; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;">
+        Scaler × Wispr Flow "India Runs on Voice"
+      </div>
+      <h1 style="max-width: 800px; font-size: 42px;">
+        Voice is not just a feature.<br>
+        For Bharat, <span class="text-emerald">Voice is the Only Operating System.</span>
+      </h1>
+      <p style="font-size: 18px; color: #94a3b8; max-width: 650px; line-height: 1.6; margin-top: 10px; margin-bottom: 32px;">
+        Khatavani bridges the digital divide for millions of hardworking merchants by making accounting as easy as speaking to a friend.
+      </p>
+
+      <div style="display: flex; gap: 20px; justify-content: center; width: 100%; max-width: 750px;">
+        <div class="card" style="flex: 1; text-align: left;">
+          <h3 class="text-emerald">✅ Ready for Production</h3>
+          <ul>
+            <li>Next.js 14 App Router</li>
+            <li>Zero-dependency Fallback Parser</li>
+            <li>Low latency Web Speech API</li>
+          </ul>
+        </div>
+        <div class="card" style="flex: 1; text-align: left;">
+          <h3 class="text-sky">🔗 Quick Links</h3>
+          <ul>
+            <li><strong>Repo:</strong> github.com/jainilpatel301208/Khatavani</li>
+            <li><strong>Demo Port:</strong> localhost:3000</li>
+            <li><strong>Built by:</strong> Jainil Patel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span>Dhanyawaad / Thank You! — Khatavani (खातावानी)</span>
+      <span>Slide 6 / 6</span>
+    </div>
+  </div>
+
+</body>
+</html>

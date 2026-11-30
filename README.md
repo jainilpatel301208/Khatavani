@@ -94,32 +94,40 @@ cd "For business"
 npm install
 ```
 
-### 3. Environment Variables (Optional)
-The app includes a built-in rule-based fallback parser that works **100% out of the box without any API keys**.  
-If you wish to enable the OpenAI/Groq LLM extraction:
+## 🚀 Quick Start & Evaluation Guide
 
+### 🐳 Option A: 1-Command Start via Docker (Recommended for Judges)
+Khatavani starts instantly with zero external configuration and **zero secret API keys**:
+```bash
+docker-compose up --build
+```
+Open **[http://localhost:3000](http://localhost:3000)** in Chrome or Edge.
+
+---
+
+### 💻 Option B: Run via Node.js
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Run development server (No API keys required - runs on local zero-cost fallback parser)
+npm run dev
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser.
+
+---
+
+### ⚙️ Option C: Cloud LLM Configuration (Optional)
+The app runs completely without any `.env` file. If you wish to test with OpenAI or Groq, copy `.env.example`:
 ```bash
 cp .env.example .env.local
 ```
-
 Configure your `.env.local`:
 ```env
 OPENAI_API_KEY=your_openai_api_key_here
 # Or use Groq:
 # GROQ_API_KEY=your_groq_api_key_here
 # LLM_MODEL=llama-3.3-70b-versatile
-```
-
-### 4. Run Development Server
-```bash
-npm run dev
-```
-Open **[http://localhost:3000](http://localhost:3000)** in your browser (Google Chrome or Microsoft Edge recommended for native Web Speech API support).
-
-### 5. Production Build
-```bash
-npm run build
-npm start
 ```
 
 ---

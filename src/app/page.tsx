@@ -374,12 +374,7 @@ export default function KhatavaniHome() {
           const clarMsg = data.clarification_question || "Kitne rupaye mile ya kharcha hua? Dobara boliye.";
           setFeedbackMessage({ text: clarMsg, type: "warning" });
           setIsProcessing(false);
-          // Automatically reopen mic after Khatavani finishes asking the clarifying question
-          vocalize(clarMsg, () => {
-            setTimeout(() => {
-              startListeningRef.current?.();
-            }, 300);
-          });
+          vocalize(clarMsg);
           return;
         }
 
@@ -391,12 +386,7 @@ export default function KhatavaniHome() {
           type: "info",
         });
         setIsProcessing(false);
-        // Automatically reopen mic after announcing confirmation so user can say "Haan save karo"
-        vocalize(announce, () => {
-          setTimeout(() => {
-            startListeningRef.current?.();
-          }, 400);
-        });
+        vocalize(announce);
       } catch (err) {
         console.error("Error processing voice input:", err);
         const errMsg = "Voice samajh nahi aayi. Kripya dobara bolein.";
